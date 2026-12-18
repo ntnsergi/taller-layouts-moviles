@@ -10,16 +10,7 @@ Se implementó el módulo de gestión de medidores en la aplicación Android (`E
 
 ---
 
-## 2. Arquitectura y Flujo de Navegación
 
-```mermaid
-flowchart LR
-    A[HOME / [activity_home.xml](file:///C:/Users/Usuario%20iTC/AndroidStudioProjects/Ejemplo1vistas/app/src/main/res/layout/activity_home.xml)] -->|Botón Acceder Medidor| B[RegistrarMedidaActivity / [activity_medidor.xml](file:///C:/Users/Usuario%20iTC/AndroidStudioProjects/Ejemplo1vistas/app/src/main/res/layout/activity_medidor.xml)]
-    A -->|Botón Ver medidores| C[VerMedidoresActivity / [activity_ver_medidores.xml](file:///C:/Users/Usuario%20iTC/AndroidStudioProjects/Ejemplo1vistas/app/src/main/res/layout/activity_ver_medidores.xml)]
-    B -->|guardarMedidor| D[(SQLite: medidores.db)]
-    D -->|obtenerMedidores| C
-    C -->|Infla tarjetas| E[item_medidor.xml](file:///C:/Users/Usuario%20iTC/AndroidStudioProjects/Ejemplo1vistas/app/src/main/res/layout/item_medidor.xml)
-```
 
 ### Archivos involucrados
 
@@ -36,7 +27,7 @@ flowchart LR
 
 ---
 
-## 3. Implementación de la Base de Datos SQLite (`MedidorDbHelper.kt`)
+## 2. Implementación de la Base de Datos SQLite (`MedidorDbHelper.kt`)
 
 Se utilizó la API nativa de Android `SQLiteOpenHelper` para crear la base de datos local `medidores.db` (versión `1`) sin dependencias externas.
 
@@ -59,7 +50,7 @@ Se utilizó la API nativa de Android `SQLiteOpenHelper` para crear la base de da
 
 ---
 
-## 4. Pantalla de Registro (`RegistrarMedidaActivity` / `activity_medidor.xml`)
+## 3. Pantalla de Registro (`RegistrarMedidaActivity` / `activity_medidor.xml`)
 
 ### Diseño (`activity_medidor.xml`)
 Incluye un `ScrollView` con `ConstraintLayout` que contiene:
@@ -78,7 +69,7 @@ Incluye un `ScrollView` con `ConstraintLayout` que contiene:
 
 ---
 
-## 5. Pantalla de Visualización (`VerMedidoresActivity`)
+## 4. Pantalla de Visualización (`VerMedidoresActivity`)
 
 ### Diseño de lista y tarjeta
 * **`activity_ver_medidores.xml`**: Contiene el título `"Medidores Registrados"`, un `TextView` (`tvSinMedidores`) para el estado vacío y un `ScrollView` con un `LinearLayout` vertical (`contenedorMedidores`).
@@ -92,7 +83,7 @@ Incluye un `ScrollView` con `ConstraintLayout` que contiene:
 
 ---
 
-## 6. Enlace desde `HOME` y Configuración en `AndroidManifest.xml`
+## 5. Enlace desde `HOME` y Configuración en `AndroidManifest.xml`
 
 * En `activity_home.xml` se definieron los botones `button8` (**Acceder Medidor**) y `btnVerMedidores` (**Ver medidores**).
 * En `HOME.java` se configuraron sus respectivos `Intent` hacia `RegistrarMedidaActivity.class` y `VerMedidoresActivity.class`.
@@ -100,17 +91,16 @@ Incluye un `ScrollView` con `ConstraintLayout` que contiene:
 
 ---
 
-## 7. Verificación
 
-* Compilación exitosa mediante `./gradlew :app:assembleDebug`.
-* Validación funcional de navegación desde `HOME` hacia `RegistrarMedidaActivity` y `VerMedidoresActivity`, persistencia local de registros en `medidores.db` y renderizado de tarjetas con código y fecha en formato `dd/MM/yyyy`.
 
----
-
-## 8. Anexos
+## 6. Anexos
 
 ### Anexo 1: Captura de pantalla de `HOME`
+<img width="1917" height="1198" alt="image" src="https://github.com/user-attachments/assets/13a87b5e-93e1-4eae-a00d-724e928ed405" />
 
 ### Anexo 2: Captura de pantalla de `Registrar Medida`
+<img width="1917" height="1197" alt="image" src="https://github.com/user-attachments/assets/69ca8726-8d3f-4efc-9db1-6e6bafbf0c89" />
 
 ### Anexo 3: Captura de pantalla de `Medidores Registrados`
+<img width="1917" height="1198" alt="image" src="https://github.com/user-attachments/assets/6691d51c-cffb-47b7-b458-1c63bd681f26" />
+
